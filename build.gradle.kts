@@ -24,6 +24,12 @@ kotlin {
     }
 
     nativeTarget.apply {
+        compilations.getByName("main") {
+            cinterops {
+                val libcurl by creating
+                val termios by creating
+            }
+        }
         binaries {
             executable {
                 entryPoint = "main"
